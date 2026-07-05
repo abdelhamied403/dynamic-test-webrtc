@@ -1,0 +1,125 @@
+/*
+ * @innocalls-com/innortc — optional gray theme.
+ * Import once: `import "@innocalls-com/innortc/theme.css";`
+ * Everything is driven by CSS variables — override them to re-skin:
+ *   .my-scope { --ic-accent: #2563eb; }
+ */
+
+:where([data-softphone-digit], [data-softphone-call-button],
+       [data-softphone-answer], [data-softphone-hangup],
+       [data-softphone-mute], [data-softphone-hold]) {
+  --ic-bg: #f4f4f5;
+  --ic-bg-hover: #e4e4e7;
+  --ic-fg: #18181b;
+  --ic-border: #d4d4d8;
+  --ic-accent: #3f3f46;
+  --ic-accent-fg: #ffffff;
+  --ic-success: #16a34a;
+  --ic-danger: #dc2626;
+  --ic-radius: 10px;
+
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  border: 1px solid var(--ic-border);
+  border-radius: var(--ic-radius);
+  background: var(--ic-bg);
+  color: var(--ic-fg);
+  padding: 0.6em 0.9em;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms ease, opacity 120ms ease, filter 120ms ease;
+}
+
+:where([data-softphone-digit]):hover,
+:where([data-softphone-call-button]):hover,
+:where([data-softphone-answer]):hover,
+:where([data-softphone-hangup]):hover,
+:where([data-softphone-mute]):hover,
+:where([data-softphone-hold]):hover {
+  background: var(--ic-bg-hover);
+}
+
+:where([data-softphone-digit]) {
+  min-width: 3em;
+  min-height: 3em;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+:where([data-softphone-call-button]),
+:where([data-softphone-answer]) {
+  background: var(--ic-success);
+  border-color: transparent;
+  color: var(--ic-accent-fg);
+  font-weight: 600;
+}
+
+:where([data-softphone-hangup]) {
+  background: var(--ic-danger);
+  border-color: transparent;
+  color: var(--ic-accent-fg);
+  font-weight: 600;
+}
+
+:where([data-softphone-mute][data-active]),
+:where([data-softphone-hold][data-active]) {
+  background: var(--ic-accent);
+  border-color: transparent;
+  color: var(--ic-accent-fg);
+}
+
+:where([data-softphone-digit], [data-softphone-call-button],
+       [data-softphone-answer], [data-softphone-hangup],
+       [data-softphone-mute], [data-softphone-hold]):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where([data-softphone-input]) {
+  --ic-border: #d4d4d8;
+  width: 100%;
+  border: 1px solid var(--ic-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: #18181b;
+  padding: 0.65em 0.8em;
+  font: inherit;
+  letter-spacing: 0.02em;
+}
+
+:where([data-softphone-status]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+:where([data-softphone-status])::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 999px;
+  background: #a1a1aa;
+}
+:where([data-softphone-status][data-status="registered"])::before { background: #16a34a; }
+:where([data-softphone-status][data-status="connecting"])::before { background: #d97706; }
+:where([data-softphone-status][data-status="failed"])::before { background: #dc2626; }
+
+:where([data-softphone-timer]) {
+  font-variant-numeric: tabular-nums;
+  color: #52525b;
+}
+
+:where([data-softphone-caller-id], [data-softphone-country]) {
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18181b;
+  padding: 0.45em 0.6em;
+  font: inherit;
+}
